@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💌 Fadilla Game - Surat Cinta</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="hearts-container" id="letter-hearts"></div>
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='index.html'">💕 Fadilla Game</div>
+    <button class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">🏠 Beranda</a></li>
+      <li><a href="game.html" data-page="game">🎮 Game</a></li>
+      <li><a href="music.html" data-page="music">🎵 Music</a></li>
+      <li><a href="#" class="active" data-page="letter">💌 Surat Cinta</a></li>
+      <li><a href="#" onclick="logout()">🚪 Keluar</a></li>
+    </ul>
+  </nav>
+  <main class="main-content">
+    <div class="letter-page">
+      <div class="envelope-wrapper">
+        <div class="envelope" id="envelope" onclick="openEnvelope()">
+          <div class="envelope-flap">
+            <h2>💌 Surat Untuk Fadilla 💌</h2>
+            <div class="open-hint">📩 Klik untuk membuka surat...</div>
+          </div>
+          <div class="envelope-body">
+            <div class="letter-content">
+"Hai Fadilla ❤️
+
+Terima kasih sudah hadir di hidupku.
+
+Walaupun kadang kita berbeda pendapat dan ada ngambek-ngambek lucu, aku tetap bersyukur bisa mengenalmu.
+
+Semoga kita selalu diberi kebahagiaan, kesehatan, dan banyak momen indah bersama.
+
+Aku ingin terus melihat senyummu, mendengar ceritamu, dan menemani hari-harimu.
+
+Love you forever ❤️💕
+
+- Dari seseorang yang selalu sayang sama Fadilla ❤️"
+            </div>
+            <button class="hug-btn" id="hugBtn" onclick="virtualHug()">🤗 Peluk Virtual!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="footer-divider"></div>
+      <h2>💕 Fadilla Game 💕</h2>
+      <p>Made with Love ❤️</p>
+      <p>Fadillagame © 2026</p>
+      <div class="footer-divider"></div>
+      <div class="footer-social">
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="TikTok">🎵</a>
+        <a href="#" title="Spotify">🎧</a>
+        <a href="#" title="Love">❤️</a>
+      </div>
+    </footer>
+  </main>
+  <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+  <div class="confetti-container" id="confettiContainer"></div>
+  <script src="js/main.js"></script>
+  <script>
+    createFloatingHearts('letter-hearts', 25);
+  </script>
+</body>
+</html>

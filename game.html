@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Fadilla Game - Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="hearts-container" id="game-hearts"></div>
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('home'); window.location.href='index.html'">💕 Fadilla Game</div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">🏠 Beranda</a></li>
+      <li><a href="#" class="active" data-page="game">🎮 Game</a></li>
+      <li><a href="music.html">🎵 Music</a></li>
+      <li><a href="surat-cinta.html">💌 Surat Cinta</a></li>
+      <li><a href="#" onclick="logout()">🚪 Keluar</a></li>
+    </ul>
+  </nav>
+  <main class="main-content">
+    <div class="game-area">
+      <h2 style="text-align:center;font-size:2rem;margin:1.5rem 0;color:var(--pink-light)">🎮 Pilih Game Favorite Kamu 🥰</h2>
+      <div class="games-grid">
+        <div class="game-card" onclick="openGame('guess')"><div class="game-icon">🔢</div><h2>Tebak Angka</h2><p>Tebak angka 1-100! Berapa percobaan yang kamu butuhkan?</p><button class="btn btn-primary">Main Sekarang</button></div>
+        <div class="game-card" onclick="openGame('memory')"><div class="game-icon">💕</div><h2>Memory Love Card</h2><p>Cari pasangan kartu emoji yang cocok! Uji ingatanmu 💖</p><button class="btn btn-primary">Main Sekarang</button></div>
+        <div class="game-card" onclick="openGame('catch')"><div class="game-icon">❤️</div><h2>Catch The Heart</h2><p>Tangkap hati yang jatuh! Jangan sampai terlewat 🏃</p><button class="btn btn-primary">Main Sekarang</button></div>
+        <div class="game-card" onclick="openGame('tictactoe')"><div class="game-icon">🦾</div><h2>Tic Tac Toe</h2><p>Main melawan AI! Fadilla vs Komputer 💜</p><button class="btn btn-primary">Main Sekarang</button></div>
+        <div class="game-card" onclick="openGame('lovecalc')"><div class="game-icon">💖</div><h2>Seberapa Persen Kamu dan Dia?</h2><p>Cek persen kecocokan cinta dengan Fadilla! Romantis banget 🥰</p><button class="btn btn-primary">Cek Sekarang</button></div>
+      </div>
+      <div id="gamePanels">
+        <div class="game-panel" id="panel-guess" style="display:none"><h2>🔢 Tebak Angka ❤️</h2><p style="text-align:center;color:rgba(255,255,255,0.6);margin-bottom:1rem">Saya pikirkan angka 1-100. Coba tebak!</p><div class="guess-input-group"><input type="number" class="guess-input" id="guessInput" min="1" max="100" placeholder="?"><button class="btn btn-primary" onclick="checkGuess()">Tebak</button></div><div class="guess-hint" id="guessHint"></div><div id="guessAttempts" style="text-align:center;color:rgba(255,255,255,0.6);font-size:0.9rem"></div><button class="btn btn-secondary" onclick="resetGuess()" style="display:block;margin:1rem auto;width:fit-content">🔄 Reset</button><div style="text-align:center;margin-top:0.5rem"><span style="color:rgba(255,255,255,0.5);font-size:0.85rem">High Score: </span><span id="guessHighScore" style="color:var(--pink);font-weight:700">-</span></div></div>
+        <div class="game-panel" id="panel-memory" style="display:none"><h2>💖 Memory Love Card 💕</h2><div class="memory-info"><span>⏱️ <span id="memoryTime">0</span>s</span><span>🔄 Percobaan: <span id="memoryMoves">0</span></span><span>💕 Pasangan: <span id="memoryPairs">0</span>/8</span></div><div class="memory-grid" id="memoryGrid"></div><div style="text-align:center"><button class="btn btn-primary" onclick="initMemory()">🔄 Main Lagi</button><span style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-left:1rem">Best: <span id="memoryBest">-</span></span></div></div>
+        <div class="game-panel" id="panel-catch" style="display:none;max-width:550px"><h2>💕 Catch The Heart ❤️</h2><div class="catch-game-area" id="catchArea"><div class="catch-score">💖 <span id="catchScore">0</span></div><div class="catch-level">Level: <span id="catchLevel">1</span></div><div class="catch-basket" id="catchBasket">🧺</div></div><div style="text-align:center;margin-top:1rem"><button class="btn btn-primary" id="catchStartBtn" onclick="startCatch()">▶️ Mulai</button><button class="btn btn-secondary" onclick="resetCatch()">🔄 Reset</button></div></div>
+        <div class="game-panel" id="panel-tictactoe" style="display:none"><h2>💜 Tic Tac Toe Romantis 💖</h2><div class="ttt-status" id="tttStatus">Giliranmu! Kamu adalah ❤️</div><div class="ttt-grid" id="tttGrid"></div><button class="btn btn-primary" onclick="resetTTT()">🔄 Main Lagi</button></div>
+        <div class="game-panel" id="panel-lovecalc" style="display:none"><h2>💖 Seberapa Persen Kamu dan Dia? 💕</h2><div style="text-align:center;margin-bottom:1.5rem;color:rgba(255,255,255,0.7)">Masukkan nama kamu dan nama dia untuk menghitung persen kecocokan cinta 💕</div><div class="guess-input-group" style="margin-bottom:1.5rem"><input type="text" class="guess-input" id="lcName1" placeholder="Nama Kamu" style="width:140px"><span style="font-size:1.5rem;color:var(--pink)">❤️</span><input type="text" class="guess-input" id="lcName2" placeholder="Nama Dia" style="width:140px"></div><button class="btn btn-primary" onclick="calcLove()" style="display:block;margin:0 auto">💖 Hitung Persen Cinta</button><div id="lcResult" style="text-align:center;margin-top:2rem"></div></div>
+      </div>
+      <div style="text-align:center;margin:1.5rem 0"><a href="index.html" class="btn btn-secondary">⬅️ Kembali ke Game</a></div>
+    </div>
+    <footer class="footer">
+      <div class="footer-divider"></div>
+      <h2>💕 Fadilla Game 💕</h2>
+      <p>Made with Love ❤️</p>
+      <p>Fadillagame © 2026</p>
+      <div class="footer-divider"></div>
+      <div class="footer-social"><a href="#" title="Instagram">📸</a><a href="#" title="TikTok">🎵</a><a href="#" title="Spotify">🎧</a><a href="#" title="Love">❤️</a></div>
+    </footer>
+  </main>
+  <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+  <div class="confetti-container" id="confettiContainer"></div>
+  <script src="js/main.js"></script>
+  <script>
+    createFloatingHearts('game-hearts', 25);
+    resetGuess(); resetTTT();
+  </script>
+</body>
+</html>

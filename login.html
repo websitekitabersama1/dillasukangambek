@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❤️ Fadilla Game ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loading-heart">💖</div>
+    <div class="loading-text">FADILLA GAME</div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- FLOATING HEARTS -->
+  <div class="hearts-container" id="login-hearts"></div>
+
+  <!-- LOGIN PAGE -->
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-icon">💕</div>
+      <h1>❤️ Selamat Datang di Fadilla Game ❤️</h1>
+      <p class="login-subtitle">"Hanya orang spesial yang bisa masuk ke dunia ini 💕"</p>
+      <div class="login-input-group">
+        <input type="password" id="loginPassword" placeholder="Masukkan password..." autocomplete="off">
+        <button class="btn btn-primary login-btn" onclick="login()">💖 Masuk</button>
+        <div class="login-error" id="loginError"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hearts = ['❤️','💕','💖','💜','🌹','✨','🥰','💗'];
+    const container = document.getElementById('login-hearts');
+    for (let i = 0; i < 30; i++) {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random() * 100 + '%';
+      h.style.fontSize = (16 + Math.random() * 24) + 'px';
+      h.style.animationDuration = (6 + Math.random() * 8) + 's';
+      h.style.animationDelay = Math.random() * 8 + 's';
+      container.appendChild(h);
+    }
+
+    if (localStorage.getItem('fadilla_logged_in') === 'true') {
+      window.location.href = 'index.html';
+    }
+
+    const passwordInput = document.getElementById('loginPassword');
+    passwordInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') login();
+    });
+
+    function login() {
+      const pass = document.getElementById('loginPassword').value;
+      const error = document.getElementById('loginError');
+      if (pass === 'FadillaNgambekan7') {
+        localStorage.setItem('fadilla_logged_in', 'true');
+        const screen = document.getElementById('loading-screen');
+        screen.classList.remove('hidden');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1000);
+      } else {
+        error.textContent = 'Upss sayang, passwordnya salah 🥺💕';
+        passwordInput.style.animation = 'shake 0.4s ease';
+        setTimeout(() => passwordInput.style.animation = '', 400);
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes shake {
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-8px)}
+      40%{transform:translateX(8px)}
+      60%{transform:translateX(-4px)}
+      80%{transform:translateX(4px)}
+    }
+  </style>
+</body>
+</html>

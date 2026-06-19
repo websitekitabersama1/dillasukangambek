@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Fadilla Game - Music</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .music-wrap { max-width:800px; margin:80px auto 120px; padding:0 1rem; }
+    .music-header { text-align:center; margin-bottom:2rem; }
+    .music-header h2 { font-size:1.5rem; color:var(--pink-light); }
+    .song-list { display:flex; flex-direction:column; gap:0.5rem; }
+    .song-item {
+      display:flex; align-items:center; gap:1rem;
+      padding:0.8rem 1rem; background:var(--glass-bg);
+      border:1px solid var(--glass-border); border-radius:12px;
+      transition:all 0.3s; cursor:pointer;
+    }
+    .song-item:hover { background:rgba(255,255,255,0.12); border-color:rgba(255,105,180,0.4); }
+    .song-item.playing { border-color:var(--pink); background:rgba(255,105,180,0.15); }
+    .song-num { width:32px; text-align:center; color:rgba(255,255,255,0.5); font-weight:600; }
+    .song-emoji {
+      width:44px; height:44px; border-radius:8px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; flex-shrink:0;
+    }
+    .song-info { flex:1; min-width:0; }
+    .song-title-text { font-weight:600; font-size:0.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .song-artist-text { font-size:0.8rem; color:rgba(255,255,255,0.5); }
+    .song-dur { color:rgba(255,255,255,0.5); font-size:0.85rem; min-width:40px; text-align:right; }
+    .play-song-btn {
+      width:36px; height:36px; border-radius:50%;
+      background:var(--pink); border:none; color:#fff;
+      font-size:1rem; cursor:pointer; transition:all 0.2s;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .play-song-btn:hover { transform:scale(1.1); background:var(--pink-light); }
+    .fixed-player {
+      position:fixed; bottom:0; left:0; right:0;
+      background:rgba(26,6,40,0.98); backdrop-filter:blur(20px);
+      border-top:1px solid var(--glass-border);
+      padding:0.8rem 1.5rem; z-index:500;
+      display:flex; align-items:center; gap:1rem;
+    }
+    .fp-cover {
+      width:50px; height:50px; border-radius:8px;
+      background:linear-gradient(135deg,var(--pink),var(--purple-light));
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; flex-shrink:0;
+    }
+    .fp-info { min-width:0; width:200px; }
+    .fp-title { font-weight:600; font-size:0.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .fp-artist { font-size:0.75rem; color:rgba(255,255,255,0.5); }
+    .fp-controls { display:flex; align-items:center; gap:0.6rem; }
+    .fp-btn {
+      background:none; border:none; color:rgba(255,255,255,0.8);
+      font-size:1.2rem; cursor:pointer; padding:0.4rem; border-radius:50%; transition:all 0.2s;
+    }
+    .fp-btn:hover { color:#fff; transform:scale(1.1); }
+    .fp-play {
+      width:36px; height:36px; border-radius:50%; background:#fff;
+      border:none; color:var(--purple-dark); font-size:1rem; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .fp-progress { flex:1; display:flex; align-items:center; gap:0.5rem; max-width:400px; }
+    .fp-time { font-size:0.7rem; color:rgba(255,255,255,0.5); min-width:35px; text-align:center; }
+    .fp-bar { flex:1; height:4px; background:rgba(255,255,255,0.15); border-radius:2px; cursor:pointer; }
+    .fp-fill { height:100%; background:var(--pink); border-radius:2px; width:0%; }
+    .fp-vol { display:flex; align-items:center; gap:0.4rem; width:120px; justify-content:flex-end; }
+    .fp-vol input {
+      -webkit-appearance:none; width:70px; height:3px;
+      background:rgba(255,255,255,0.15); border-radius:2px; outline:none;
+    }
+    .fp-vol input::-webkit-slider-thumb {
+      -webkit-appearance:none; width:10px; height:10px;
+      background:var(--pink); border-radius:50%; cursor:pointer;
+    }
+    @media (max-width:600px) {
+      .fp-vol { display:none; }
+      .fp-info { width:100px; }
+      .fp-progress { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-container" id="music-hearts"></div>
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='index.html'">💕 Fadilla Game</div>
+    <button class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">🏠 Beranda</a></li>
+      <li><a href="game.html">🎮 Game</a></li>
+      <li><a href="#" class="active">🎵 Music</a></li>
+      <li><a href="surat-cinta.html">💌 Surat Cinta</a></li>
+      <li><a href="#" onclick="logout()">🚪 Keluar</a></li>
+    </ul>
+  </nav>
+
+  <div class="music-wrap">
+    <div class="music-header">
+      <h2>🎵 Playlist Fadilla</h2>
+      <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;margin-top:0.3rem">Koleksi lagu terbaik untukmu 💕</p>
+    </div>
+    <div class="song-list" id="songList"></div>
+  </div>
+
+  <div class="fixed-player">
+    <div class="fp-cover" id="fpCover">🎶</div>
+    <div class="fp-info">
+      <div class="fp-title" id="fpTitle">Belum memilih lagu</div>
+      <div class="fp-artist" id="fpArtist">-</div>
+    </div>
+    <div class="fp-controls">
+      <button class="fp-btn" onclick="prevSong()" title="Previous">⏮️</button>
+      <button class="fp-play" id="fpPlayBtn" onclick="togglePlay()">▶️</button>
+      <button class="fp-btn" onclick="nextSong()" title="Next">⏭️</button>
+    </div>
+    <div class="fp-progress">
+      <span class="fp-time" id="curTime">0:00</span>
+      <div class="fp-bar" id="fpBar" onclick="seek(event)">
+        <div class="fp-fill" id="fpFill"></div>
+      </div>
+      <span class="fp-time" id="totTime">0:00</span>
+    </div>
+    <div class="fp-vol">
+      <span style="color:rgba(255,255,255,0.4);font-size:0.75rem">🔊</span>
+      <input type="range" id="volSlider" min="0" max="100" value="80" oninput="audio.volume=this.value/100">
+    </div>
+  </div>
+
+  <audio id="audioEl" preload="metadata"></audio>
+
+  <script src="js/main.js"></script>
+  <script>
+    const songs = [
+      { title:'Seamin Tak Seiman', artist:'Mahen', file:'Mahen - Seamin Tak Seiman Official Music Video.mp3', emoji:'🎶', bg:'linear-gradient(135deg,#ff69b4,#ff1493)', dur:'4:02' },
+      { title:'KOMANG - RAIM LAODE', artist:'Raim Laode', file:'KOMANG - RAIM LAODE LYRIC OFFICIAL.mp3', emoji:'🎤', bg:'linear-gradient(135deg,#ff69b4,#ff4500)', dur:'3:45' },
+      { title:'Mangu ft. Charita Utami', artist:'Fourtwnty', file:'Fourtwnty - Mangu ft. Charita Utami  Official Lyric Video.mp3', emoji:'🎸', bg:'linear-gradient(135deg,#5a2d82,#ff69b4)', dur:'3:52' },
+      { title:'Bulan Bintang Garis Menyilang', artist:'Unknown', file:'Bulan Bintang, Garis Menyilang.mp3', emoji:'🌙', bg:'linear-gradient(135deg,#2d0b45,#5a2d82)', dur:'4:30' },
+      { title:'Melukis Senja', artist:'Budi Doremi', file:'Budi Doremi - Melukis Senja _ Painting The Evening Sky Official Video.mp3', emoji:'🎨', bg:'linear-gradient(135deg,#ff69b4,#da70d6)', dur:'3:55' }
+    ];
+
+    const audio = document.getElementById('audioEl');
+    let currentIdx = -1;
+    let favs = JSON.parse(localStorage.getItem('music_favs') || '[]');
+
+    function saveFavs() { localStorage.setItem('music_favs', JSON.stringify(favs)); }
+
+    function renderList() {
+      const container = document.getElementById('songList');
+      container.innerHTML = songs.map((s, i) => {
+        const isCurrent = currentIdx === i;
+        const isFav = favs.includes(i);
+        return `
+          <div class="song-item ${isCurrent ? 'playing' : ''}" onclick="playSong(${i})">
+            <div class="song-num">${isCurrent && !audio.paused ? '🔊' : (i+1)}</div>
+            <div class="song-emoji" style="background:${s.bg}">${s.emoji}</div>
+            <div class="song-info">
+              <div class="song-title-text">${s.title}</div>
+              <div class="song-artist-text">${s.artist}</div>
+            </div>
+            <div class="song-dur">${s.dur}</div>
+            <button class="play-song-btn" onclick="event.stopPropagation(); playSong(${i})" title="Play">▶️</button>
+            <button onclick="event.stopPropagation(); toggleFav(${i}, this)" style="background:none;border:none;cursor:pointer;font-size:1rem;${favs.includes(i)?'color:#ff69b4':'color:rgba(255,255,255,0.5)'}">
+              ${favs.includes(i)?'❤️':'🤍'}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function playSong(i) {
+      if (currentIdx === i && !audio.paused) { audio.pause(); renderList(); return; }
+      currentIdx = i;
+      audio.src = songs[i].file;
+      audio.load();
+      audio.play().then(() => { updateUI(); renderList(); }).catch(err => {
+        console.warn('Play failed:', songs[i].title, err);
+        alert('Gagal memutar: ' + songs[i].title + '\nFile: ' + songs[i].file + '\n\nCek apakah file ada di folder project.');
+      });
+    }
+
+    function togglePlay() {
+      if (currentIdx === -1) { playSong(0); return; }
+      if (audio.paused) audio.play(); else audio.pause();
+    }
+
+    function nextSong() { playSong((currentIdx + 1) % songs.length); }
+    function prevSong() { playSong((currentIdx - 1 + songs.length) % songs.length); }
+
+    function toggleFav(i, btn) {
+      const idx = favs.indexOf(i);
+      if (idx > -1) favs.splice(idx, 1); else favs.push(i);
+      saveFavs(); renderList();
+    }
+
+    function updateUI() {
+      const s = songs[currentIdx]; if (!s) return;
+      document.getElementById('fpCover').textContent = s.emoji;
+      document.getElementById('fpCover').style.background = s.bg;
+      document.getElementById('fpTitle').textContent = s.title;
+      document.getElementById('fpArtist').textContent = s.artist;
+      document.getElementById('fpPlayBtn').textContent = audio.paused ? '▶️' : '⏸️';
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      document.getElementById('fpFill').style.width = (audio.currentTime/audio.duration*100) + '%';
+      document.getElementById('curTime').textContent = fmt(audio.currentTime);
+      document.getElementById('totTime').textContent = fmt(audio.duration);
+    });
+    audio.addEventListener('play', () => { updateUI(); renderList(); });
+    audio.addEventListener('pause', () => { updateUI(); renderList(); });
+    audio.addEventListener('ended', () => nextSong());
+
+    function seek(e) {
+      if (!audio.duration) return;
+      const bar = document.getElementById('fpBar');
+      const rect = bar.getBoundingClientRect();
+      audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    }
+
+    function fmt(sec) {
+      if (!sec || isNaN(sec)) return '0:00';
+      const m = Math.floor(sec/60), s = Math.floor(sec%60);
+      return m + ':' + (s<10?'0':'') + s;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
